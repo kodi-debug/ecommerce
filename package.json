@@ -1,0 +1,11 @@
+{
+  "name": "campus-thrift-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:e2e": "node tests/pupeteer-test.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^20.0.0"
+  }
+}

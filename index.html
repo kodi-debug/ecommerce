@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Thrift & Swap Shop - UMS Student Marketplace</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>🎓 Campus Thrift & Swap</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#categories">Shop</a></li>
+                <li><a href="#rental">Rental</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <button class="btn-secondary" id="loginBtn">Login</button>
+                <button class="btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">Your Campus Marketplace</h2>
+                <p class="hero-subtitle">Buy, sell & swap textbooks, electronics, dorm essentials, and more with fellow UMS students! 🎒📚💻</p>
+                <div class="hero-buttons">
+<button class="btn-secondary-large" id="openModal">List an Item</button>
+                </div>
+                <div class="search-filters">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search for items: textbooks, laptops, clothes...">
+                        <button class="search-btn">🔍 Search</button>
+                    </div>
+                    <div class="quick-filters">
+                        <select class="filter-select">
+                            <option value="">Filter by Condition</option>
+                            <option value="new">New / Unopened</option>
+                            <option value="excellent">Excellent (Like New)</option>
+                            <option value="good">Good Condition</option>
+                            <option value="fair">Fair / Used</option>
+                        </select>
+                        <select class="filter-select">
+                            <option value="">Price Range</option>
+                            <option value="0-50">Under RM50</option>
+                            <option value="50-100">RM50 - RM100</option>
+                            <option value="100-200">RM100 - RM200</option>
+                            <option value="200+">Above RM200</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories">
+        <div class="container">
+            <h2 class="section-title">🛍️ Popular Categories</h2>
+            <p class="section-subtitle">Most searched by UMS students</p>
+            <div class="category-grid">
+                <div class="category-card featured">
+                    <div class="category-badge">Most Wanted</div>
+                    <div class="category-icon">📚</div>
+                    <h3>Textbooks & Notes</h3>
+                    <p>Save 25-50% on course materials</p>
+                    <p class="category-count">340+ items available</p>
+                    <button class="btn-category">Browse Now</button>
+                </div>
+                <div class="category-card featured">
+                    <div class="category-badge">Hot Category</div>
+                    <div class="category-icon">💻</div>
+                    <h3>Electronics & Accessories</h3>
+                    <p>Headphones, chargers, cables & more</p>
+                    <p class="category-count">280+ items available</p>
+                    <button class="btn-category">Browse Now</button>
+                </div>
+                <div class="category-card featured">
+                    <div class="category-badge">Top Seller</div>
+                    <div class="category-icon">🛏️</div>
+                    <h3>Dorm Essentials</h3>
+                    <p>Fans, storage, bedding & furniture</p>
+                    <p class="category-count">195+ items available</p>
+                    <button class="btn-category">Browse Now</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">👕</div>
+                    <h3>Clothing & Apparel</h3>
+                    <p>Preloved fashion finds</p>
+                    <p class="category-count">150+ items available</p>
+                    <button class="btn-category">Browse Now</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎮</div>
+                    <h3>Gaming & Hobbies</h3>
+                    <p>Consoles, games, sports gear</p>
+                    <p class="category-count">85+ items available</p>
+                    <button class="btn-category">Browse Now</button>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">🎨</div>
+                    <h3>Art & Stationery</h3>
+                    <p>Materials for creative students</p>
+                    <p class="category-count">120+ items available</p>
+                    <button class="btn-category">Browse Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Items Section (replaced by JS-rendered container) -->
+    <section class="featured-items">
+        <div class="container">
+            <h2 class="section-title">Featured Listings</h2>
+            <div id="inventoryGrid" class="items-grid">
+                <!-- JavaScript will populate items here -->
+            </div>
+            <p id="noResults" style="display: none;">No items found.</p>
+        </div>
+    </section>
+
+    <!-- Rental Section -->
+    <section id="rental" class="rental-section">
+        <div class="container">
+            <h2 class="section-title">🎭 Rental Services - Coming Soon</h2>
+            <p class="section-subtitle">Rent formal wear, project equipment & more - Save money, reduce waste!</p>
+            <div class="rental-grid">
+                <div class="rental-card">
+                    <div class="rental-icon">👔</div>
+                    <h3>Formal Wear</h3>
+                    <p>Graduation robes, suits, dresses</p>
+                    <p class="rental-price">From RM30/day</p>
+                    <button class="btn-rental">Browse Rentals</button>
+                </div>
+                <div class="rental-card">
+                    <div class="rental-icon">📷</div>
+                    <h3>Project Equipment</h3>
+                    <p>Cameras, tripods, projectors</p>
+                    <p class="rental-price">From RM20/day</p>
+                    <button class="btn-rental">Browse Rentals</button>
+                </div>
+                <div class="rental-card">
+                    <div class="rental-icon">🎸</div>
+                    <h3>Event Equipment</h3>
+                    <p>Sound systems, decorations</p>
+                    <p class="rental-price">From RM50/day</p>
+                    <button class="btn-rental">Browse Rentals</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Features Section -->
+    <section id="ai-assistant" class="ai-section">
+        <div class="container">
+            <h2 class="section-title">🤖 Smart AI Features</h2>
+            <p class="section-subtitle">Powered by AI to make your experience easier!</p>
+            <div class="ai-features-grid">
+                <div class="ai-feature-card primary">
+                    <div class="ai-icon">🏷️</div>
+                    <h3>AI Category Tagger</h3>
+                    <p>Upload a photo and description - our AI automatically categorizes your item correctly!</p>
+                    <div class="ai-example">
+                        <p><strong>Example:</strong> Photo of a fan → Auto-tagged as "Dorm Essentials: Fan"</p>
+                    </div>
+                    <button class="btn-ai-primary">Try AI Tagger</button>
+                </div>
+                <div class="ai-feature-card">
+                    <div class="ai-icon">🔄</div>
+                    <h3>AI Swap Matchmaker coming soon</h3>
+                    <p>Find students who need your items and have what you need - smart swap suggestions!</p>
+                    <button class="btn-ai">Get Matches</button>
+                </div>
+                <div class="ai-feature-card">
+                    <div class="ai-icon">💰</div>
+                    <h3>AI Price Predictor coming soon</h3>
+                    <p>Get fair price suggestions based on similar student listings (25-50% of retail)</p>
+                    <button class="btn-ai">Check Price</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2 class="section-title">📖 How It Works</h2>
+            <p class="section-subtitle">Simple 4-step process for safe campus trading</p>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Create Your Account</h3>
+                    <p>Sign up with your UMS student email for verification</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>List or Browse Items</h3>
+                    <p>Post with photos + condition rating OR search with filters</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Chat Securely</h3>
+                    <p>Use our built-in chat to discuss details and check ratings</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Meet & Exchange</h3>
+                    <p>Meet at campus public spots - pay via e-wallet or cash</p>
+                </div>
+            </div>
+            
+            <!-- Payment Methods Info -->
+            <div class="payment-info">
+                <h3>💳 Accepted Payment Methods</h3>
+                <div class="payment-methods">
+                    <div class="payment-method-card">
+                        <span class="payment-icon">🏦</span>
+                        <p><strong>Bank/E-wallet Transfer</strong></p>
+                        <p class="payment-pref">Preferred by 84% of students</p>
+                    </div>
+                    <div class="payment-method-card">
+                        <span class="payment-icon">💵</span>
+                        <p><strong>Cash on Meetup</strong></p>
+                        <p class="payment-pref">Traditional & instant</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Safety Section -->
+    <section class="trust-section">
+        <div class="container">
+            <h2 class="section-title">🛡️ Safe & Trusted Platform</h2>
+            <div class="trust-grid">
+                <div class="trust-card">
+                    <div class="trust-icon">⭐</div>
+                    <h3>Rating & Review System</h3>
+                    <p>Every transaction gets rated - see seller reputation before you buy</p>
+                    <p class="trust-stat">Rated as "Extremely/Very Important" by 82% of students</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">✅</div>
+                    <h3>Condition Verification</h3>
+                    <p>Mandatory 1-5 star condition rating on every listing with photos</p>
+                    <p class="trust-stat">Most requested feature by students</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">🔒</div>
+                    <h3>Secure Chat System</h3>
+                    <p>Built-in messaging keeps your personal contact info private</p>
+                    <p class="trust-stat">Rated 4.5/5 importance by students</p>
+                </div>
+                <div class="trust-card">
+                    <div class="trust-icon">🎓</div>
+                    <h3>Student Verification</h3>
+                    <p>UMS email verification ensures you're trading with real students</p>
+                    <p class="trust-stat">Campus-only platform</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About Campus Thrift & Swap</h2>
+                    <p>We're a student-driven marketplace designed specifically for UMS students. Our platform makes campus life more affordable and sustainable by facilitating safe peer-to-peer exchanges of textbooks, electronics, dorm essentials, and clothing.</p>
+                    <p>Built based on feedback from 44 UMS students, our platform prioritizes what matters most: fair pricing (25-50% of retail), secure transactions, and a student-friendly experience.</p>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <h3>35+</h3>
+                            <p>Year 2 Students</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>84%</h3>
+                            <p>Prefer E-wallet</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>70%</h3>
+                            <p>Want Rental Option</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">📬 Get In Touch</h2>
+            <p class="section-subtitle">Questions? Feedback? We'd love to hear from you!</p>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your UMS Email" required>
+                        <input type="text" placeholder="Subject" required>
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                        <button type="submit" class="btn-primary-large">Send Message</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <h4>📧 Email</h4>
+                        <p>support@campusthrift.ums.edu.my</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📱 WhatsApp</h4>
+                        <p>+60 11-6953 7071</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>📍 Office Location</h4>
+                        <p>Student Center, UMS Ground Floor</p>
+                    </div>
+                    <div class="contact-item">
+                        <h4>⏰ Operating Hours</h4>
+                        <p>Mon-Fri: 9:00 AM - 5:00 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>🎓 Campus Thrift & Swap</h3>
+                    <p>Your trusted UMS student marketplace for buying, selling, swapping, and renting.</p>
+                    <p class="footer-note">🌱 Promoting sustainability and affordability on campus</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#categories">Categories</a></li>
+                        <li><a href="#rental">Rental Services</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#">Safety Guidelines</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">Telegram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Campus Thrift & Swap - UMS Student Marketplace | IE12103 E-Commerce Project | Based on survey feedback from 44 UMS students</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Post Item Modal -->
+    <div id="postModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle" tabindex="-1">
+        <div class="modal-content" role="document">
+            <div class="modal-header">
+                <h2 id="postModalTitle">List Your Item</h2>
+                <button class="close-modal" aria-label="Close listing form">&times;</button>
+            </div>
+            <form id="postForm">
+                <div class="form-group">
+                    <label for="itemTitle">Item Title *</label>
+                    <input type="text" id="itemTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemCategory">Category *</label>
+                    <select id="itemCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Textbooks">Textbooks</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Dorm Essentials">Dorm Essentials</option>
+                        <option value="Clothing">Clothing</option>
+                    </select>
+                    <button type="button" id="aiTagBtn" class="ai-suggest-btn">🤖 AI Auto-Detect Category</button>
+                </div>
+                <div class="form-group">
+                    <label for="itemPrice">Price (RM) *</label>
+                    <input type="text" id="itemPrice" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemCondition">Condition Rating * (1-5 stars)</label>
+                    <div class="star-rating-input">
+                        <span class="star" data-value="1">☆</span>
+                        <span class="star" data-value="2">☆</span>
+                        <span class="star" data-value="3">☆</span>
+                        <span class="star" data-value="4">☆</span>
+                        <span class="star" data-value="5">☆</span>
+                    </div>
+                    <input type="hidden" id="itemCondition" required>
+                </div>
+                <div class="form-group">
+                    <label for="itemHandover">Public Handover Point *</label>
+                    <select id="itemHandover" required>
+                        <option value="">Select Meetup Point</option>
+                        <option value="Library Main Entrance">Library Main Entrance</option>
+                        <option value="Student Cafe">Student Cafe</option>
+                        <option value="Admin Building">Admin Building</option>
+                        <option value="Sports Complex">Sports Complex</option>
+                    </select>
+                </div>
+<div class="form-group">
+                    <label for="itemDescription">Description</label>
+                    <textarea id="itemDescription" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Publish Listing</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Item Detail Modal -->
+    <div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle" tabindex="-1">
+        <div class="modal-content" role="document">
+            <div class="modal-header">
+                <h2 id="detailModalTitle">Item Details</h2>
+                <button class="close-modal" aria-label="Close item details">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="detailContent"><!-- JS will populate item details & reviews here --></div>
+                <!-- Review submission form -->
+                <form id="reviewForm" class="review-form">
+                    <h4>Leave a Review</h4>
+                    <div class="form-group">
+                        <label>Rating</label>
+                        <div class="star-rating-input review-stars">
+                            <span class="review-star" data-value="1">☆</span>
+                            <span class="review-star" data-value="2">☆</span>
+                            <span class="review-star" data-value="3">☆</span>
+                            <span class="review-star" data-value="4">☆</span>
+                            <span class="review-star" data-value="5">☆</span>
+                        </div>
+                        <input type="hidden" id="reviewRating" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reviewText">Your Review</label>
+                        <textarea id="reviewText" rows="3" required placeholder="Share your experience..."></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="submit" class="btn-primary">Submit Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Screen-reader live region for AI feedback -->
+    <div id="aiStatus" aria-live="polite" style="position: absolute; width:1px; height:1px; overflow:hidden; clip:rect(1px,1px,1px,1px); white-space:nowrap; clip-path: inset(50%);"></div>
+
+    <script src="script.js"></script>
+
+<!-- Login Modal -->
+<div id="loginModal" class="modal auth-modal">
+  <div class="modal-content auth-content">
+    <div class="modal-header">
+      <h2>🔐 Login to Campus Thrift</h2>
+      <button class="close-modal" data-modal="loginModal">&times;</button>
+    </div>
+    <div class="auth-form-container">
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginStudentNumber">Student Number</label>
+          <input type="text" id="loginStudentNumber" placeholder="e.g., SM12345" required>
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-auth">Login</button>
+      </form>
+      <p class="auth-switch">Don't have an account? <a href="#" id="switchToSignup">Sign Up</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Sign Up Modal -->
+<div id="signupModal" class="modal auth-modal">
+  <div class="modal-content auth-content">
+    <div class="modal-header">
+      <h2>📝 Create Your Account</h2>
+      <button class="close-modal" data-modal="signupModal">&times;</button>
+    </div>
+    <div class="auth-form-container">
+      <form id="signupForm" class="auth-form">
+        <div class="form-group">
+          <label for="signupEmail">UMS Student Email</label>
+          <input type="email" id="signupEmail" placeholder="your.name@student.ums.edu.my" required>
+          <small>Must use UMS student email (@student.ums.edu.my)</small>
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">Create Password</label>
+          <input type="password" id="signupPassword" placeholder="Minimum 6 characters" required minlength="6">
+        </div>
+        <div class="form-group">
+          <label for="signupConfirmPassword">Confirm Password</label>
+          <input type="password" id="signupConfirmPassword" placeholder="Re-enter password" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary btn-auth">Sign Up</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="#" id="switchToLogin">Login</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- User Profile Icon -->
+                <div class="user-profile-icon" id="userProfile" style="display: none;">
+                    <span id="userInitials">U</span>
+                    <div class="profile-dropdown" id="profileDropdown">
+                        <p><strong>Email:</strong> <span id="userEmailDisplay"></span></p>
+                        <p><strong>Student No:</strong> <span id="userStudentNoDisplay">N/A</span></p>
+                        <button class="btn-primary" id="dashboardBtn" style="margin-bottom: 10px; width: 100%;">📊 Dashboard</button>
+                        <button id="logoutBtn" class="btn-logout">Logout</button>
+                    </div>
+                </div>
+
+<!-- Cart Icon -->
+<div class="cart-icon" id="cartIcon">
+  🛒
+  <span class="cart-badge" id="cartBadge">0</span>
+</div>
+
+<!-- Cart Modal -->
+<div id="cartModal" class="modal cart-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>🛒 Shopping Cart</h2>
+      <button class="close-modal" data-modal="cartModal">&times;</button>
+    </div>
+    <div id="cartItems" class="cart-items-container"></div>
+    <div class="cart-summary">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span id="cartTotal">RM 0</span>
+      </div>
+      <button id="checkoutBtn" class="btn btn-primary">Proceed to Checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div id="checkoutModal" class="modal checkout-modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>💳 Checkout</h2>
+      <button class="close-modal" data-modal="checkoutModal">&times;</button>
+    </div>
+    <div class="checkout-content">
+      <h3>Order Summary</h3>
+      <div id="checkoutItems"></div>
+      <div class="checkout-total">
+        <strong>Total: <span id="checkoutTotal">RM 0</span></strong>
+      </div>
+      <h3>Select Payment Method</h3>
+      <div class="payment-methods">
+        <div class="payment-option active" data-method="online-banking">
+          <span class="payment-icon">🏦</span>
+          <span>Online Banking</span>
+        </div>
+        <div class="payment-option" data-method="ewallet">
+          <span class="payment-icon">💰</span>
+          <span>E-Wallet</span>
+        </div>
+      </div>
+      <div id="bankSelection" class="bank-selection">
+        <h4>Select Your Bank</h4>
+        <div class="bank-list">
+          <div class="bank-option" data-bank="Maybank">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect fill='%23FFC700' width='40' height='40'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='12' font-weight='bold'%3EMB%3C/text%3E%3C/svg%3E" alt="Maybank">
+            <span>Maybank2u</span>
+          </div>
+          <div class="bank-option" data-bank="CIMB">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect fill='%23DC1E2A' width='40' height='40'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='10' font-weight='bold'%3ECIMB%3C/text%3E%3C/svg%3E" alt="CIMB">
+            <span>CIMB Clicks</span>
+          </div>
+          <div class="bank-option" data-bank="Public Bank">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect fill='%23003DA5' width='40' height='40'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='12' font-weight='bold'%3EPB%3C/text%3E%3C/svg%3E" alt="Public Bank">
+            <span>Public Bank</span>
+          </div>
+          <div class="bank-option" data-bank="RHB">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect fill='%2300549E' width='40' height='40'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='12' font-weight='bold'%3ERHB%3C/text%3E%3C/svg%3E" alt="RHB">
+            <span>RHB Now</span>
+          </div>
+          <div class="bank-option" data-bank="Hong Leong">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect fill='%23006CB7' width='40' height='40'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='12' font-weight='bold'%3EHL%3C/text%3E%3C/svg%3E" alt="Hong Leong">
+            <span>Hong Leong Bank</span>
+          </div>
+          <div class="bank-option" data-bank="AmBank">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect fill='%23FF6600' width='40' height='40'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='10' font-weight='bold'%3EAmBank%3C/text%3E%3C/svg%3E" alt="AmBank">
+            <span>AmBank</span>
+          </div>
+        </div>
+      </div>
+      <button id="payNowBtn" class="btn btn-primary" disabled>Pay Now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Payment Success Modal -->
+<div id="successModal" class="modal success-modal">
+  <div class="modal-content success-content">
+    <div class="success-icon">✓</div>
+    <h2>Payment Successful!</h2>
+    <p>Your order has been placed successfully.</p>
+    <p class="success-details">Transaction ID: <span id="transactionId"></span></p>
+    <button id="continueShoppingBtn" class="btn btn-primary">Continue Shopping</button>
+  </div>
+</div>
+
+<!-- Chat System -->
+<div class="chat-widget">
+  <button class="chat-toggle" id="chatToggle">
+    💬
+    <span class="chat-notification-badge" id="chatNotificationBadge" style="display: none;">1</span>
+  </button>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <h3>💬 Campus Thrift Chat</h3>
+        <p class="chat-status">Ready to help you</p>
+      </div>
+      <button class="chat-close" id="chatClose">&times;</button>
+    </div>
+    <div class="chat-type-selection" id="chatTypeSelection">
+      <div class="chat-welcome">
+        <h4>Welcome to Campus Thrift & Swap Shop!</h4>
+        <p>How can I help you today?</p>
+      </div>
+      <div class="chat-type-options">
+        <button class="chat-type-btn" data-type="buying">
+          <span class="chat-type-icon">🛍️</span>
+          <span class="chat-type-label">Buying</span>
+          <span class="chat-type-desc">Connect with sellers</span>
+        </button>
+        <button class="chat-type-btn" data-type="renting">
+          <span class="chat-type-icon">📦</span>
+          <span class="chat-type-label">Renting</span>
+          <span class="chat-type-desc">Connect with renters</span>
+        </button>
+        <button class="chat-type-btn" data-type="swapping">
+          <span class="chat-type-icon">🔄</span>
+          <span class="chat-type-label">Swapping</span>
+          <span class="chat-type-desc">Connect with swappers</span>
+        </button>
+      </div>
+    </div>
+    <div class="chat-messages" id="chatMessages" style="display: none;">
+      <div class="chat-date-divider">Today</div>
+    </div>
+    <div class="chat-input-area" id="chatInputArea" style="display: none;">
+      <button class="chat-back-btn" id="chatBackBtn">← Back</button>
+      <form class="chat-input-form" id="chatInputForm">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Type your message..." required>
+        <button type="submit" class="chat-send-btn">➤</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Dashboard Modal -->
+    <div id="dashboardModal" class="modal">
+        <div class="modal-content dashboard-content">
+            <div class="modal-header">
+                <h2>📊 My Dashboard</h2>
+                <button class="close-modal" data-modal="dashboardModal">&times;</button>
+            </div>
+            <div class="dashboard-body">
+                <div class="dashboard-section">
+                    <h3>👤 Profile Information</h3>
+                    <div class="profile-info-grid">
+                        <div class="info-card">
+                            <label>Full Name</label>
+                            <p id="dashName">-</p>
+                        </div>
+                        <div class="info-card">
+                            <label>Student Number</label>
+                            <p id="dashStudentNo">-</p>
+                        </div>
+                        <div class="info-card">
+                            <label>Email Address</label>
+                            <p id="dashEmail">-</p>
+                        </div>
+                        <div class="info-card">
+                            <label>Password</label>
+                            <p id="dashPassword">••••••••</p>
+                        </div>
+                        <div class="info-card">
+                            <label>Member Since</label>
+                            <p id="dashMemberSince">-</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>📦 My Activity</h3>
+                    <div class="activity-stats">
+                        <div class="stat-box">
+                            <span class="stat-icon">🛍️</span>
+                            <div>
+                                <p class="stat-value" id="dashItemsInCart">0</p>
+                                <p class="stat-label">Items in Cart</p>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-icon">📝</span>
+                            <div>
+                                <p class="stat-value" id="dashItemsPosted">0</p>
+                                <p class="stat-label">Items Posted</p>
+                            </div>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-icon">⭐</span>
+                            <div>
+                                <p class="stat-value">5.0</p>
+                                <p class="stat-label">Rating</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
